@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery with Lightbox</title>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f9fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h2 {
+        margin: 30px 0 20px;
+        color: #4caf50;
+        text-align: center;
+      }
+
+      /* Gallery Grid */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        width: 90%;
+        max-width: 1000px;
+      }
+
+      .gallery img {
+        width: 100%;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Lightbox setup */
+      .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80vh;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      }
+
+      /* Close button */
+      .lightbox:target {
+        display: flex;
+      }
+
+      .close {
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        color: white;
+        font-size: 30px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .close:hover {
+        color: #4caf50;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>MY GALLERY</h2>
+
+    <div class="gallery">
+      <a href="#img1"
+        ><img src="https://picsum.photos/id/1018/400/300" alt="Saree 1"
+      /></a>
+      <a href="#img2"
+        ><img src="https://picsum.photos/id/1025/400/300" alt="Saree 2"
+      /></a>
+      <a href="#img3"
+        ><img src="https://picsum.photos/id/1039/400/300" alt="Saree 3"
+      /></a>
+      <a href="#img4"
+        ><img src="https://picsum.photos/id/1043/400/300" alt="Saree 4"
+      /></a>
+      <a href="#img5"
+        ><img src="https://picsum.photos/id/1050/400/300" alt="Saree 5"
+      /></a>
+      <a href="#img6"
+        ><img src="https://picsum.photos/id/1060/400/300" alt="Saree 6"
+      /></a>
+    </div>
+
+    <!-- Lightbox Section -->
+    <div id="img1" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1018/1000/700" alt="Saree 1" />
+    </div>
+
+    <div id="img2" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1025/1000/700" alt="Saree 2" />
+    </div>
+
+    <div id="img3" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1039/1000/700" alt="Saree 3" />
+    </div>
+
+    <div id="img4" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1043/1000/700" alt="Saree 4" />
+    </div>
+
+    <div id="img5" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1050/1000/700" alt="Saree 5" />
+    </div>
+
+    <div id="img6" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1060/1000/700" alt="Saree 6" />
+    </div>
+  </body>
+</html>
